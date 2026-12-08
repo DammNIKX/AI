@@ -14,7 +14,7 @@
 
 ## Use it
 
-Open `index.html` in a modern browser, or serve this folder with any static file server. There is no build step or package installation. The web font is an optional Google Fonts stylesheet; the app itself works with local system fonts when offline.
+Open `index.html` in a modern browser, or serve this folder with any static file server. There is no build step, package installation, or network request required by the app. It uses system font fallbacks and works offline.
 
 ## Publish with GitHub Pages
 
