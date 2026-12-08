@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="DammNIKX Coder — a free, offline-first coding workbench for structured project plans, code review, debugging checklists, and starter files.">
+  <title>DammNIKX Coder — Your coding workbench</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="DammNIKX Coder home">
+        <span class="brand-mark">&lt;/&gt;</span><span><strong>DammNIKX</strong><small>CODER</small></span>
+      </a>
+      <button class="new-chat" id="newChat"><span>＋</span> New workspace</button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Workspace">
+        <button class="nav-item active" data-view="chat"><span>◈</span> Coding desk</button>
+        <button class="nav-item" data-view="projects"><span>▧</span> Project builder</button>
+        <button class="nav-item" data-view="review"><span>⌕</span> Code review</button>
+      </nav>
+      <div class="side-label tools-label">QUICK START</div>
+      <div class="quick-list">
+        <button class="quick-prompt" data-prompt="Plan a responsive portfolio website with a project structure and implementation steps."><span>◉</span> Plan a project</button>
+        <button class="quick-prompt" data-prompt="Help me debug this error: "><span>⌁</span> Debug an error</button>
+        <button class="quick-prompt" data-prompt="Review this code for bugs, security issues, and maintainability:\n\n"><span>⌘</span> Review code</button>
+        <button class="quick-prompt" data-prompt="Explain this code clearly, line by line:\n\n"><span>≋</span> Explain code</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="online-dot"></span><div><strong>Local mode</strong><small>No API · No account · No cost</small></div></div>
+        <a class="github-link" href="https://github.com/DammNIKX/AI" target="_blank" rel="noreferrer"><span>⌘</span> Open source on GitHub <span class="external">↗</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb"><span class="crumb-muted">Workspace</span><span class="crumb-sep">/</span><strong id="pageTitle">Coding desk</strong></div><div class="top-actions"><span class="offline-pill"><i></i> Runs in your browser</span><button id="themeToggle" class="icon-button" aria-label="Toggle color theme" title="Toggle theme">◐</button><a class="avatar" href="https://github.com/DammNIKX" target="_blank" rel="noreferrer" aria-label="DammNIKX GitHub profile">D</a></div></header>
+      <section class="view active" id="chatView">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span class="spark">✳</span> YOUR PRIVATE CODING WORKSPACE</div>
+          <h1>Build with <span>clarity.</span><br>Ship with confidence.</h1>
+          <p class="welcome-copy">Plan projects, reason through bugs, and turn ideas into structured files. Everything runs locally in your browser.</p>
+          <div class="capability-row"><span><b>01</b> Plan & structure</span><span><b>02</b> Debug systematically</span><span><b>03</b> Generate starter files</span></div>
+        </div>
+        <div class="conversation" id="conversation" aria-live="polite"></div>
+        <div class="starter-grid" id="starterGrid">
+          <button class="starter-card" data-prompt="Plan a responsive portfolio website with a project structure and implementation steps."><span class="starter-icon purple">◉</span><span><strong>Plan a project</strong><small>Turn an idea into a file-by-file build plan</small></span><b>↗</b></button>
+          <button class="starter-card" data-prompt="Help me debug this error: "><span class="starter-icon blue">⌁</span><span><strong>Debug a problem</strong><small>Work through a reproducible checklist</small></span><b>↗</b></button>
+          <button class="starter-card" data-prompt="Review this code for bugs, security issues, and maintainability:\n\n"><span class="starter-icon orange">⌘</span><span><strong>Review code</strong><small>Spot common risks in a pasted code sample</small></span><b>↗</b></button>
+          <button class="starter-card" data-prompt="Create a structured project for: "><span class="starter-icon green">▧</span><span><strong>Create project files</strong><small>Generate a downloadable starter project</small></span><b>↗</b></button>
+        </div>
+        <form class="composer" id="chatForm"><div class="composer-tools"><span class="mode-chip"><span>✳</span> Coding assistant</span><span class="privacy-note">Your input stays on this device</span></div><textarea id="promptInput" rows="2" placeholder="Describe what you want to build, fix, or understand…" aria-label="Message DammNIKX Coder"></textarea><div class="composer-bottom"><span class="composer-hint">Enter to send <span>·</span> Shift + Enter for a new line</span><button class="send-button" type="submit" aria-label="Send message">↑</button></div></form>
+        <p class="fine-print">Rule-based tools, templates, and checklists. No AI model is connected; verify generated code before use.</p>
+      </section>
+
+      <section class="view tool-view" id="projectsView"><div class="tool-heading"><div class="eyebrow"><span class="spark">✳</span> STRUCTURED STARTER</div><h1>Project <span>builder.</span></h1><p>Define the shape of a project and get a downloadable, documented starter kit.</p></div><div class="builder-card"><label for="projectName">Project name</label><input id="projectName" maxlength="48" placeholder="e.g. studio-portfolio"><label for="projectType">Project type</label><select id="projectType"><option value="web">Static website (HTML, CSS, JavaScript)</option><option value="node">Node.js service (no dependencies)</option><option value="python">Python CLI application</option></select><label for="projectBrief">What should it do?</label><textarea id="projectBrief" rows="4" placeholder="Describe the goal, audience, and key features…"></textarea><div class="builder-actions"><span>Includes README, SOP, source files, and license</span><button class="primary-button" id="generateProject">↓ Generate project ZIP</button></div></div><div class="notice"><span>ⓘ</span><p>This builder produces clean starter scaffolds. It does not invent implementation logic from a project brief; use the coding desk to plan, then fill in and verify the files.</p></div></section>
+
+      <section class="view tool-view" id="reviewView"><div class="tool-heading"><div class="eyebrow"><span class="spark">✳</span> STATIC CHECKS</div><h1>Code <span>review.</span></h1><p>Run a lightweight pattern scan on a pasted code sample. This is not a compiler or security audit.</p></div><div class="review-card"><div class="editor-label"><span><i class="editor-dot"></i><i class="editor-dot"></i><i class="editor-dot"></i></span><label for="reviewCode">Paste code to inspect</label><span class="language-tag">SOURCE</span></div><textarea id="reviewCode" class="code-input" spellcheck="false" placeholder="// Paste a code sample here…"></textarea><div class="review-actions"><span>Checked locally · Nothing is uploaded</span><button class="primary-button" id="runReview">⌕ Run pattern scan</button></div></div><div class="review-results" id="reviewResults" hidden></div><div class="notice"><span>ⓘ</span><p>Pattern scans can miss bugs and produce false positives. Run the language’s formatter, linter, tests, and security tools for a complete review.</p></div></section>
+
+      <footer class="app-footer"><span>Built for builders, by <a href="https://github.com/DammNIKX" target="_blank" rel="noreferrer">DammNIKX</a></span><span><a href="./README.md">Docs</a><span class="footer-dot">·</span><a href="./LICENSE">MIT License</a><span class="footer-dot">·</span><a href="https://github.com/DammNIKX/AI/issues" target="_blank" rel="noreferrer">Feedback</a></span></footer>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
