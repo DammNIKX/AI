@@ -41,7 +41,7 @@ The included workflow also publishes the repository root to GitHub Pages on push
 
 ## Privacy
 
-Prompts and code are processed in the current browser tab and are not uploaded by the application. The optional font stylesheet contacts Google Fonts; remove the `@import` in `styles.css` for a fully network-silent page. Browser theme preference is stored in local storage.
+Prompts and code are processed in the current browser tab and are not uploaded by the application. Browser theme preference is stored in local storage.
 
 ## Contributing
 
